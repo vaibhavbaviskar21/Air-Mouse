@@ -1,0 +1,47 @@
+name: Build and validate
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  windows-validation:
+    runs-on: windows-2025
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: '8.13'
+          cache-provider: basic
+      - name: Check Android SDK packages
+        shell: pwsh
+        run: |
+          if (!(Test-Path "$env:ANDROID_HOME/platforms/android-36/android.jar") -or
+              !(Test-Path "$env:ANDROID_HOME/build-tools/35.0.0/aapt2.exe")) {
+            & "$env:ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager.bat" 'platforms;android-36' 'build-tools;35.0.0'
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+      - name: Build the Android APK with Gradle
+        run: gradle -p android --no-daemon --console=plain :app:assembleDebug
+      - name: Build the Windows receiver with MSVC
+        shell: pwsh
+        run: |
+          rustup toolchain install stable-x86_64-pc-windows-msvc --profile minimal
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cargo +stable-x86_64-pc-windows-msvc build --locked --manifest-path agent/Cargo.toml
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cargo +stable-x86_64-pc-windows-msvc test --locked --manifest-path agent/Cargo.toml
+      - name: Run the Java and Java–Rust tests
+        shell: pwsh
+        run: ./android/tests/run.ps1 -Receiver agent/target/debug/jadoo-agent.exe
+      - uses: actions/upload-artifact@v7
+        with:
+          name: air-android-debug
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error

@@ -1,0 +1,7 @@
+.tools/
+.hallmark/
+target/
+.gradle/
+build/
+.idea/
+local.properties

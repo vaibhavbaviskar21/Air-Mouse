@@ -1,0 +1,244 @@
+/* Hallmark · shape: Conversational FAQ · genre: atmospheric · theme: Lumen (deal 1/3, seed air-turns-android-phone-5854 r0) · job: try · draw: 13ff95
+ * hero: Corridor · nav: masthead · footer: colophon block · imagery: the product · signature: an upright Android screen beside the Windows receiver
+ * axes: dark/roman-serif/warm · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H5 E4 S4 R4 V4 · weakest: product clarity, give each Android and Windows screen its own visible edge. */
+@import url("./tokens.css");
+@import url("./base.css");
+
+:root {
+  --text-display: clamp(4rem, 8.1vw, 7.375rem);
+  --text-section: clamp(2.875rem, 5vw, 4.5rem);
+  --stage-shadow: 0 22px 54px oklch(5% 0.025 290 / 0.65);
+  --radius-phone: 8%;
+}
+
+figure, dl, dd { margin: 0; }
+figcaption { color: var(--color-muted); font-size: var(--text-sm); }
+a:hover { color: var(--color-accent); }
+
+.skip-link {
+  position: absolute;
+  inset: var(--space-sm) auto auto var(--space-sm);
+  z-index: var(--z-raised);
+  padding: var(--space-sm) var(--space-md);
+  background: var(--color-paper-2);
+  color: var(--color-ink);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus { transform: none; }
+
+.masthead { border-bottom: var(--rule-hair) solid var(--color-rule); }
+.masthead-inner, .footer {
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+}
+
+.masthead-inner { justify-content: space-between; min-height: 76px; }
+.masthead nav, .actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-lg);
+}
+
+.masthead nav a, .footer a { font-size: var(--text-sm); text-decoration: none; }
+.wordmark, .footer .wordmark {
+  text-decoration: none;
+  font-family: var(--font-display);
+  font-size: 2.75rem;
+  line-height: 1;
+}
+
+.wordmark span { color: var(--color-accent); }
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: var(--gap-columns);
+  align-items: center;
+  padding-block: var(--space-2xl) var(--space-3xl);
+  min-height: min(680px, calc(100svh - 76px));
+}
+
+.hero h1 { line-height: 0.93; }
+.hero .lead { margin-top: var(--space-lg); max-width: 28ch; color: var(--color-ink-2); }
+.hero .actions, .setup-section .actions { margin-top: var(--space-xl); }
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding-inline: var(--space-lg);
+  border-radius: var(--radius-pill);
+  text-decoration: none;
+  font-weight: 500;
+  transition: background-color var(--dur-micro), transform var(--dur-micro);
+}
+
+.button.primary { color: var(--color-accent-ink); background: var(--color-accent); }
+.button.primary:hover { background: color-mix(in oklab, var(--color-accent) 76%, var(--color-ink)); }
+.button:active { transform: translateY(2px); }
+.text-link { font-size: var(--text-sm); font-weight: 500; }
+
+.blueprint {
+  border: var(--rule-hair) solid var(--color-rule);
+  border-radius: var(--radius-card);
+  background-color: var(--color-paper-2);
+  background-image: linear-gradient(var(--rule-blueprint) 1px, transparent 1px), linear-gradient(90deg, var(--rule-blueprint) 1px, transparent 1px);
+  background-size: var(--space-xl) var(--space-xl);
+  background-position: center;
+}
+
+.product-stage {
+  position: relative;
+  aspect-ratio: 1.32;
+  overflow: clip;
+}
+
+.product-stage::after {
+  position: absolute;
+  content: "";
+  inset: 50% 0 auto;
+  border-top: var(--rule-hair) solid var(--color-accent);
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.product-stage img { position: absolute; z-index: var(--z-base); box-shadow: var(--stage-shadow); }
+.product-desktop {
+  inset: 18% 5% auto auto;
+  width: 64%;
+  border-radius: var(--radius-card);
+  border: var(--rule-hair) solid var(--color-rule-2);
+}
+
+.product-stage .product-phone {
+  inset: 9% auto auto 7%;
+  width: 28%;
+  z-index: var(--z-raised);
+  border-radius: var(--radius-phone);
+  border: var(--rule-hair) solid var(--color-rule-2);
+}
+
+.hero-product figcaption {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-xs);
+  padding-top: var(--space-sm);
+}
+
+.controls-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(var(--space-lg), 7vw, var(--space-3xl));
+  align-items: center;
+  padding-block: var(--space-xl) var(--section-gap-s);
+}
+
+.touch-stage {
+  display: grid;
+  place-items: center;
+  padding: var(--space-xl);
+}
+
+.touch-stage img {
+  width: clamp(10rem, 45%, 15rem);
+  border-radius: var(--radius-phone);
+  box-shadow: var(--stage-shadow);
+}
+
+.touch-preview figcaption { padding-top: var(--space-sm); }
+.control-list { margin-top: var(--space-xl); }
+.control-list div {
+  border-top: var(--rule-hair) solid var(--color-rule);
+  padding-block: var(--space-lg);
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: var(--space-lg);
+}
+
+.control-list dt { font-family: var(--font-display); font-size: var(--text-xl); }
+.control-list dd, .section-intro p, .signal-path p, .setup-steps span { color: var(--color-ink-2); }
+
+.architecture-section {
+  border-block: var(--rule-hair) solid var(--color-rule);
+  background: var(--color-paper-2);
+  color: var(--color-ink);
+  padding-block: var(--section-gap-s);
+}
+
+.section-intro {
+  display: grid;
+  align-items: baseline;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: var(--gap-columns);
+}
+
+.section-intro p { max-width: 38ch; }
+.signal-path, .setup-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap-columns);
+  margin: var(--space-2xl) 0 0;
+  padding: 0;
+}
+
+.signal-path { list-style: none; }
+.signal-path li {
+  position: relative;
+  border-top: var(--rule-hair) solid var(--color-accent);
+  padding: var(--space-lg) var(--space-md) 0 0;
+}
+
+.signal-path li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  width: var(--space-xs);
+  height: var(--space-xs);
+  top: calc(-0.5 * var(--space-xs));
+  right: 0;
+  border-top: var(--rule-hair) solid var(--color-accent);
+  border-right: var(--rule-hair) solid var(--color-accent);
+  transform: rotate(45deg);
+}
+
+.signal-path p { margin-top: var(--space-xs); }
+.setup-section { padding-block: var(--section-gap-s); }
+.setup-steps { padding-inline-start: var(--space-lg); }
+.setup-steps li { padding-inline-start: var(--space-xs); }
+.setup-steps li::marker { color: var(--color-accent); font-weight: 500; }
+.setup-steps strong, .setup-steps span { display: block; }
+.setup-steps span { margin-top: var(--space-xs); }
+.footer { border-top: var(--rule-hair) solid var(--color-rule); padding-block: var(--space-lg); flex-wrap: wrap; }
+.footer .wordmark { margin-inline-end: auto; }
+
+@media (max-width: 56rem) {
+  .hero { min-height: auto; grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
+  .hero h1 { max-width: 14ch; }
+  .hero-product { width: min(100%, 44rem); }
+  .controls-section { align-items: start; }
+  .control-list div { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xs); padding-block: var(--space-md); }
+}
+
+@media (max-width: 40rem) {
+  .masthead-inner { gap: var(--space-sm); min-height: 64px; }
+  .masthead nav { gap: var(--space-sm); justify-content: flex-end; }
+  .hero { padding-block: var(--space-xl) var(--space-2xl); }
+  .hero .actions, .setup-section .actions { margin-top: var(--space-lg); }
+  .controls-section, .section-intro, .signal-path, .setup-steps { grid-template-columns: minmax(0, 1fr); }
+  .controls-section { gap: var(--space-xl); }
+  .control-copy { grid-row: 1; }
+  .control-list { margin-top: var(--space-lg); }
+  .touch-stage { padding: var(--space-lg); }
+  .signal-path, .setup-steps { margin-top: var(--space-xl); gap: var(--space-lg); }
+  .signal-path li { border-top: 0; border-left: var(--rule-hair) solid var(--color-accent); padding: 0 0 0 var(--space-lg); }
+  .signal-path li:not(:last-child)::after {
+    top: auto;
+    right: auto;
+    bottom: 0;
+    left: calc(-0.5 * var(--space-xs));
+    transform: rotate(135deg);
+  }
+}

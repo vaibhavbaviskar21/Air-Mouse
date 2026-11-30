@@ -1,0 +1,12 @@
+<resources>
+    <color name="air_launch_background">#121212</color>
+
+    <style name="Theme.Air" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/air_launch_background</item>
+        <item name="android:colorAccent">#909090</item>
+    </style>
+
+    <style name="Theme.Air.Starting" parent="Theme.Air">
+        <item name="android:windowBackground">@drawable/air_launch_background</item>
+    </style>
+</resources>

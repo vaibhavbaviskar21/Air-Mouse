@@ -1,0 +1,25 @@
+plugins {
+    id 'com.android.application' version '8.11.1'
+}
+
+dependencies {
+    implementation 'com.google.zxing:core:3.5.3'
+}
+
+android {
+    namespace 'org.jadoo.airmouse'
+    compileSdk 36
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    defaultConfig {
+        applicationId 'org.jadoo.airmouse'
+        minSdk 29
+        targetSdk 36
+        versionCode 5
+        versionName '0.3.2'
+    }
+}
