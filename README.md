@@ -2,7 +2,28 @@
 
 Use your Android phone as a wireless mouse, touchpad, and keyboard for Windows. Both devices connect over the same Wi-Fi network. Pair them by scanning a QR code.
 
-[Visit the landing page](https://vaibhavbaviskar21.github.io/Air-Mouse/) · [Build and run](#build-and-run) · [Project implementation](PROJECT_IMPLEMENTATION.md)
+[Visit the landing page](https://vaibhavbaviskar21.github.io/Air-Mouse/) · [Release notes](https://github.com/vaibhavbaviskar21/Air-Mouse/releases/tag/v0.3.2) · [Project implementation](PROJECT_IMPLEMENTATION.md)
+
+## Downloads
+
+Install both apps and connect your phone and PC to the same private Wi-Fi network.
+
+| Device | Download |
+| --- | --- |
+| Windows 10 or later, x64 | [Windows installer (.exe)](https://github.com/vaibhavbaviskar21/Air-Mouse/releases/download/v0.3.2/air-windows-x64-0.3.1-setup.exe) |
+| Android 10 or later | [Android app (.apk)](https://github.com/vaibhavbaviskar21/Air-Mouse/releases/download/v0.3.2/air-android-0.3.2.apk) |
+
+### Install on Windows
+
+Run the installer, open **air** from the Start menu, and choose **Pair a phone**. This preview uses an unsigned Windows installer, so Windows may show a warning.
+
+### Install on Android
+
+Open the APK on your phone. Android may ask you to allow installation from the browser or file manager you used. Open **air.**, choose **Devices**, and scan the QR code from Windows. Air mouse mode needs a gyroscope and gravity sensor.
+
+### Pair the apps
+
+Use the same private Wi-Fi network on both devices. If Windows Firewall prompts you, allow the companion on that private network. Open **Air**, **Touchpad**, or **Keyboard** after pairing. Generate a fresh pairing code if you restart either app.
 
 ## See the apps
 
@@ -34,9 +55,9 @@ flowchart LR
 
 The phone reads your input and sends it directly to the Windows companion. Windows moves the pointer or enters the text in the active app. Pairing and input run on your local network.
 
-## Build and run
+## Build from source
 
-### Install on Windows
+### Build the Windows companion
 
 Use a Windows PC with a Rust toolchain. From the project folder, run the companion.
 
@@ -53,7 +74,7 @@ cargo build --release --locked --features windows-gui --manifest-path agent/Carg
 
 The build script places the unsigned test installer in `.tools/windows-installer/`. Use `-Compiler` if Inno Setup is installed elsewhere.
 
-### Install on Android
+### Build the Android app
 
 Use JDK 17 or later, Gradle 8.13, and Android SDK Platform 36. The app runs on Android 10 or later. Air mouse mode needs a gyroscope and gravity sensor.
 
@@ -61,14 +82,7 @@ Use JDK 17 or later, Gradle 8.13, and Android SDK Platform 36. The app runs on A
 gradle -p android :app:assembleDebug
 ```
 
-Install `android/app/build/outputs/apk/debug/app-debug.apk` on the phone. Android `0.3.2` works with the Windows `0.3.1` companion.
-
-### Run the prototype
-
-1. Connect your phone and PC to the same private Wi-Fi network. If Windows Firewall prompts you, allow the companion on that private network.
-2. In the Windows companion, choose **Pair a phone**.
-3. On Android, open **Devices** and scan the QR code. You can also enter the pairing code manually.
-4. Open **Air**, **Touchpad**, or **Keyboard** on the phone. If you restart either app, generate a fresh pairing code.
+The build writes `android/app/build/outputs/apk/debug/app-debug.apk`. Android `0.3.2` works with the Windows `0.3.1` companion.
 
 ## Protocol and compatibility
 

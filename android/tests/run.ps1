@@ -8,7 +8,7 @@ $javaSources = @('AirMouseMotion', 'Wire', 'Transport', 'KeyCommands', 'Touchpad
     ForEach-Object { Join-Path $source "$_.java" }
 $testSources = (Get-ChildItem -LiteralPath $PSScriptRoot -Filter '*.java' -File).FullName
 
-javac --release 17 -d $classes @javaSources @testSources
+javac -encoding UTF-8 --release 17 -d $classes @javaSources @testSources
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
 foreach ($test in @('AirMouseMotionTest', 'MonoInteractionTest', 'TransportSnapshotTest')) {

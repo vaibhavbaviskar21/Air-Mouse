@@ -4,7 +4,7 @@ Use the existing Android `0.3.0` build and MONO Windows companion before changin
 
 ## Set up
 
-1. Start the Windows companion on the PC's private Wi-Fi IPv4 address. Install the baseline APK and pair on the same private Wi-Fi. USB debugging can install the app and collect diagnostics. Pointer and keyboard traffic still use Wi-Fi. See the [README](README.md#run-the-prototype).
+1. Start the Windows companion on the PC's private Wi-Fi IPv4 address. Install the baseline APK and pair on the same private Wi-Fi. USB debugging can install the app and collect diagnostics. Pointer and keyboard traffic still use Wi-Fi. See the [README](README.md#pair-the-apps).
 2. Record the APK version and receiver build, Android version and phone model, Wi-Fi band and access point placement, whether the PC uses Wi-Fi or Ethernet, and Windows display refresh and scale. Treat the pairing QR and code as credentials and keep them out of evidence.
 3. Open **Diagnostics** on both platforms. Wait for a representative set of RTT samples. Record sample count, p50, p99, and the Windows sequence-gap estimate. Use a separate note for visible cursor behavior.
 
